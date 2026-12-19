@@ -1,0 +1,190 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ZHANG PROMOT</title><style>
+*{box-sizing:border-box}body{margin:0;background:#09090e;color:#f7f7fa;font-family:Arial}button,input,select{font:inherit}button{cursor:pointer;border:0}.app{max-width:650px;margin:auto;min-height:100vh;padding-bottom:90px}.top{height:78px;background:#0d0c12;display:flex;align-items:center;padding:15px;gap:13px;position:sticky;top:0;z-index:5;border-bottom:1px solid #24232c}.brand{font-size:22px;font-weight:900;flex:1}.brand span{color:#ff792d}.top button{background:#171620;color:white;border-radius:15px;padding:13px;font-size:19px}.page{padding:17px}.card{background:#14131b;border:1px solid #292832;border-radius:25px;padding:18px;margin-bottom:15px}.hero{background:radial-gradient(at top right,#572b1b,#17131a 65%);padding:23px}.muted{color:#92919f}.orange{color:#ff9b53}.big{font-size:38px;font-weight:900;margin:13px 0}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.platforms{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.platform{background:#191822;border:1px solid #292832;border-radius:20px;padding:15px 5px;text-align:center;cursor:pointer}.logo{width:58px;height:58px;border-radius:17px;display:grid;place-items:center;margin:0 auto 10px;font-size:29px;font-weight:bold;color:white;background:linear-gradient(135deg,#f9b02d,#e52b86,#7443df)}.tt{background:linear-gradient(145deg,#444,#080808)}.tg{background:#168de0}.gh{background:#292936}.task{display:flex;align-items:center;gap:12px;padding:16px 0;border-bottom:1px solid #292832;flex-wrap:wrap}.task:last-child{border:0}.task .logo{flex-shrink:0;width:55px;height:55px;margin:0}.taskinfo{flex:1;min-width:0}.taskinfo b{display:block;margin-bottom:6px}.taskinfo small{color:#999;overflow-wrap:anywhere}.price{font-size:17px;font-weight:bold;white-space:nowrap}.btn{background:linear-gradient(110deg,#ff8a25,#e83c20);color:white;border-radius:15px;padding:14px;font-weight:bold;width:100%;margin-top:10px}.btn2{background:#22212c;color:white;border:1px solid #393744;border-radius:13px;padding:12px}.input{width:100%;background:#1b1a24;color:white;border:1px solid #34323f;border-radius:13px;padding:14px;margin:7px 0;outline:none}.nav{position:fixed;bottom:0;left:0;right:0;background:#111019ee;border-top:1px solid #302e39;display:flex;justify-content:center;z-index:10}.navin{max-width:650px;width:100%;display:flex;justify-content:space-around}.nav button{background:none;color:#9993a5;padding:12px 4px;font-size:12px;flex:1}.nav button.active{color:#ff8b35;font-weight:bold}.nav i{display:block;font-size:23px;font-style:normal;margin-bottom:5px}.hidden{display:none!important}.stat{background:#1a1923;padding:15px;border-radius:18px;text-align:center}.stat b{font-size:23px;display:block;margin-bottom:7px}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.pill{background:#3b301b;color:#ffc04d;border-radius:20px;padding:7px 10px;font-size:12px}.notice{position:fixed;top:90px;left:50%;transform:translateX(-50%);width:90%;max-width:400px;background:#19151a;border:1px solid #ff8b35;border-radius:17px;padding:16px;z-index:100;box-shadow:0 8px 35px #000;animation:pop .25s;font-size:14px;font-weight:bold}.notice:before{content:"✦ ";color:#ff9b53}@keyframes pop{from{opacity:0;transform:translate(-50%,-15px)}to{opacity:1;transform:translate(-50%,0)}}.modal{position:fixed;inset:0;background:#000c;z-index:20;display:flex;align-items:center;justify-content:center;padding:18px}.modalbox{background:#171620;border:1px solid #393744;border-radius:23px;padding:22px;width:100%;max-width:450px;max-height:85vh;overflow:auto}.auth{max-width:420px;margin:12vh auto;padding:20px}.auth .card{padding:25px}.line{height:1px;background:#302e39;margin:15px 0}h3{margin-top:0}a{cursor:pointer}
+</style></head><body>
+<div id="notice" class="notice hidden"></div>
+<div id="auth" class="auth"><div class="card">
+<div class="brand">ZHANG<span> PROMOT</span></div>
+<p class="muted">Platform tugas sosial media internasional</p>
+<div id="loginbox"><h2>Selamat datang</h2>
+<input class="input" id="lu" placeholder="Username">
+<input class="input" id="lp" type="password" placeholder="Password">
+<button class="btn" onclick="login()">MASUK</button>
+<p class="muted">Belum punya akun? <a class="orange" onclick="switchAuth()" href="#">Daftar sekarang</a></p></div>
+<div id="regbox" class="hidden"><h2>Buat akun baru</h2>
+<input class="input" id="ru" placeholder="Username">
+<input class="input" id="rp" type="password" placeholder="Password minimal 8 karakter">
+<input class="input" id="rname" placeholder="Nama lengkap">
+<input class="input" id="rmail" type="email" placeholder="Email">
+<input class="input" id="rphone" placeholder="Nomor telepon">
+<button class="btn" onclick="register()">DAFTAR</button>
+<p class="muted">Sudah punya akun? <a class="orange" href="#" onclick="switchAuth()">Masuk</a></p></div>
+</div></div>
+<div id="app" class="app hidden"><header class="top">
+<div class="brand">▣ ZHANG<span> PROMOT</span></div>
+<button onclick="notify('Selamat datang di ZHANG PROMOT')">?</button>
+<button onclick="notify('Pusat bantuan ZHANG PROMOT')">☏</button>
+</header><main id="content" class="page"></main></div>
+<nav id="nav" class="nav hidden"><div class="navin">
+<button onclick="tab('home')" id="n-home"><i>▦</i>Beranda</button>
+<button onclick="tab('tasks')" id="n-tasks"><i>☑</i>Tugas</button>
+<button onclick="tab('mine')" id="n-mine"><i>▤</i>Tugas Saya</button>
+<button onclick="tab('wallet')" id="n-wallet"><i>▣</i>Dompet</button>
+<button onclick="tab('more')" id="n-more"><i>☰</i>Lainnya</button>
+</div></nav>
+<div id="modal" class="modal hidden" onclick="if(event.target===this)closeModal()"><div class="modalbox" id="modalbody"></div></div>
+<script>
+const $=id=>document.getElementById(id);
+const get=k=>JSON.parse(localStorage.getItem(k)||'[]');
+const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+let users=get('zp_users'),tasks=get('zp_tasks'),jobs=get('zp_jobs'),withdrawals=get('zp_withdraw'),me=null,current='home';
+if(!users.some(x=>x.user==='memew1212')){users.push({user:'memew1212',pass:'Gun553131',name:'Administrator',role:'admin',balance:0});save('zp_users',users)}
+function notify(t){let n=$('notice');n.textContent=t;n.classList.remove('hidden');clearTimeout(window.nt);window.nt=setTimeout(()=>n.classList.add('hidden'),2800)}
+function switchAuth(){ $('loginbox').classList.toggle('hidden');$('regbox').classList.toggle('hidden')}
+function register(){
+let u=$('ru').value.trim(),p=$('rp').value,n=$('rname').value.trim(),e=$('rmail').value.trim(),ph=$('rphone').value.trim();
+if(!u||!p||!n||!e||!ph||p.length<8)return notify('Lengkapi data dan password minimal 8 karakter');
+if(users.some(x=>x.user.toLowerCase()===u.toLowerCase()))return notify('Username sudah digunakan');
+users.push({user:u,pass:p,name:n,email:e,phone:ph,role:'member',balance:0,joined:Date.now(),address:''});
+save('zp_users',users);notify('Pendaftaran berhasil! Silakan masuk');switchAuth();
+}
+function login(){
+let u=$('lu').value.trim(),p=$('lp').value;
+me=users.find(x=>x.user===u&&x.pass===p&&!x.banned);
+if(!me)return notify('Username atau password salah');
+$('auth').classList.add('hidden');$('app').classList.remove('hidden');
+$('nav').classList.toggle('hidden',me.role==='admin');
+tab(me.role==='admin'?'admin':'home');
+}
+function tab(t){current=t;document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));if($('n-'+t))$('n-'+t).classList.add('active');render()}
+function platformIcon(p){return({Instagram:'◎',TikTok:'♪',Telegram:'➤',YouTube:'▶',Facebook:'f',X:'𝕏',LinkedIn:'in'})[p]||'◈'}
+function logo(p){return `<div class="logo ${p==='TikTok'?'tt':p==='Telegram'?'tg':p==='YouTube'?'gh':''}">${platformIcon(p)}</div>`}
+function money(n){return '$'+Number(n||0).toFixed(4)}
+function render(){
+let c=$('content');
+if(!me)return;
+if(me.role==='admin'){admin(c);return}
+if(current==='home'){
+let total=tasks.filter(t=>t.stock>0).length;
+c.innerHTML=`<div class="card hero"><small class="muted">PENGHASILAN ANDA</small><div class="big">${money(me.balance)}</div><div class="muted">Saldo tersedia</div><div class="row"><button class="btn2" onclick="tab('tasks')">Cari tugas →</button><button class="btn2" onclick="tab('wallet')">Tarik saldo</button></div></div>
+<div class="card"><div class="row"><div><h3>Tersedia sekarang</h3><span class="muted">${total} jenis tugas terbuka</span></div><span class="orange" onclick="tab('tasks')">Semua tugas ›</span></div>
+<div class="platforms" style="margin-top:17px">${['Instagram','TikTok','Telegram','YouTube','Facebook','X','LinkedIn'].map(p=>`<div class="platform" onclick="tab('tasks')">${logo(p)}<b>${p}</b><div class="muted">${tasks.filter(t=>t.platform===p&&t.stock>0).length} tugas</div></div>`).join('')}</div></div>
+<div class="grid"><div class="stat"><b>${jobs.filter(j=>j.user===me.user&&j.status==='review').length}</b><span class="muted">Ditinjau</span></div><div class="stat"><b>${jobs.filter(j=>j.user===me.user&&j.status==='paid').length}</b><span class="muted">Dibayar</span></div></div>`;
+}
+if(current==='tasks'){
+c.innerHTML=`<div class="row"><h2>Semua tugas</h2><span class="pill">${tasks.filter(t=>t.stock>0).length} tersedia</span></div><div class="card"><div class="row"><b>Semua platform</b><select class="input" style="width:50%" id="filter" onchange="renderTasks()"><option>Semua</option>${['Instagram','TikTok','Telegram','YouTube','Facebook','X','LinkedIn'].map(p=>`<option>${p}</option>`).join('')}</select></div><div id="tasklist"></div></div>`;
+renderTasks();
+}
+if(current==='mine'){
+let m=jobs.filter(j=>j.user===me.user);
+c.innerHTML=`<h2>Tugas saya</h2><div class="grid">${[['work','Dikerjakan'],['review','Ditinjau'],['rejected','Ditolak'],['paid','Dibayar']].map(([s,n])=>`<div class="stat"><b>${m.filter(j=>j.status===s).length}</b><span class="muted">${n}</span></div>`).join('')}</div><div class="card">${m.length?m.slice().reverse().map(j=>`<div class="task">${logo(j.platform)}<div class="taskinfo"><b>${j.title}</b><small>${({review:'🟡 Sedang ditinjau',paid:'🟢 Dibayar',rejected:'🔴 Ditolak',work:'⚪ Dikerjakan'})[j.status]}</small></div><b>${money(j.price)}</b></div>`).join(''):'Belum ada tugas'}</div>`;
+}
+if(current==='wallet')wallet(c);
+if(current==='more')c.innerHTML=`<h2>Lainnya</h2><div class="card"><h3>Profil</h3><p>${me.name}</p><p class="muted">@${me.user}</p><div class="line"></div><button class="btn2" onclick="profile()">Verifikasi akun sosial</button><button class="btn" onclick="logout()">Keluar akun</button></div>`;
+}
+function renderTasks(){
+let f=$('filter')?.value||'Semua',l=tasks.filter(t=>t.stock>0&&(f==='Semua'||t.platform===f));
+$('tasklist').innerHTML=l.length?l.map(t=>`<div class="task">${logo(t.platform)}<div class="taskinfo"><b>${t.title}</b><small>@${t.target||'Profil sosial'} · ${t.stock.toLocaleString()} tersisa</small></div><div><div class="price">${money(t.price)}</div><button class="btn2" onclick="take('${t.id}')">Kerjakan</button></div></div>`).join(''):'<p class="muted">Belum ada tugas tersedia.</p>';
+}
+function take(id){
+ let t=tasks.find(x=>x.id===id);
+ if(!t||t.stock<1)return notify('Stok tugas sudah habis');
+ me.social=me.social||{};
+ if(!me.social[t.platform]){
+  openModal(`<div style="text-align:center"><div style="font-size:34px;color:#ff9b53">⚠</div><h3>VERIFIKASI AKUN DIPERLUKAN</h3><p class="muted">Sebelum mengerjakan tugas <b class="orange">${t.platform}</b>, Anda wajib mengisi username akun ${t.platform} terlebih dahulu.</p><p class="muted">Pastikan akun yang dimasukkan benar. Setiap platform hanya dapat didaftarkan satu kali.</p><button class="btn" onclick="profile('${t.platform}')">Lengkapi Akun ${t.platform}</button><button class="btn2" style="width:100%;margin-top:9px" onclick="closeModal()">Nanti</button></div>`);
+  return;
+ }
+ let now=Date.now(),limit=Number(localStorage.getItem('zp_limit_'+me.user)||0);
+ if(now<limit)return notify('Istirahat dahulu. Tersisa '+Math.ceil((limit-now)/1000)+' detik');
+ openModal(`<h3>Konfirmasi pengerjaan</h3><p class="muted">Anda akan mengambil tugas berikut:</p><div class="card"><b>${t.title}</b><p class="muted">${t.platform} · ${t.target||'Profil sosial'}</p><b class="orange">${money(t.price)}</b></div><button class="btn" onclick="confirmTake('${t.id}')">Mulai kerjakan</button><button class="btn2" style="width:100%;margin-top:9px" onclick="closeModal()">Batal</button>`);
+}
+function confirmTake(id){
+ closeModal();
+ let t=tasks.find(x=>x.id===id),now=Date.now();
+ if(!t||t.stock<1)return notify('Stok tugas sudah habis');
+ let count=Number(localStorage.getItem('zp_count_'+me.user)||0);
+ t.stock--;save('zp_tasks',tasks);
+ jobs.push({id:Date.now(),task:id,user:me.user,title:t.title,platform:t.platform,price:t.price,status:'work'});save('zp_jobs',jobs);
+ count++;
+ if(count>=10){localStorage.setItem('zp_count_'+me.user,'0');localStorage.setItem('zp_limit_'+me.user,String(now+180000));notify('10 tugas tercapai. Istirahat 3 menit!')}
+ else{localStorage.setItem('zp_count_'+me.user,String(count));notify('Tugas berhasil diambil')}
+ if(t.url)window.open(t.url,'_blank');
+ tab('mine');
+}
+function wallet(c){
+let w=withdrawals.filter(x=>x.user===me.user);
+c.innerHTML=`<h2>Dompet</h2><div class="card hero"><small class="muted">SALDO</small><div class="big">${money(me.balance)}</div><div class="muted">Minimal penarikan $0.1000</div><div class="line"></div><button class="btn" onclick="withdraw()">Tarik saldo</button><button class="btn2" style="width:100%;margin-top:10px" onclick="address()">Alamat pencairan</button></div>
+<div class="card"><h3>Ringkasan</h3><div class="row"><span class="muted">Dalam pencairan</span><b>${money(w.filter(x=>x.status==='pending').reduce((a,x)=>a+x.amount,0))}</b></div><div class="line"></div><div class="row"><span class="muted">Sudah dicairkan</span><b>${money(w.filter(x=>x.status==='paid').reduce((a,x)=>a+x.amount,0))}</b></div><div class="line"></div><div class="row"><span class="muted">Total penghasilan</span><b>${money(jobs.filter(x=>x.user===me.user&&x.status==='paid').reduce((a,x)=>a+x.price,0))}</b></div></div>
+<div class="card"><h3>Riwayat pencairan</h3>${w.length?w.slice().reverse().map(x=>`<div class="task"><div class="taskinfo"><b>${x.network}</b><small>${x.address}</small></div><div><b>${money(x.amount)}</b><small class="muted">${x.status}</small></div></div>`).join(''):'<span class="muted">Belum ada pencairan</span>'}</div>`;
+}
+function address(){
+openModal(`<h3>Alamat pencairan</h3><p class="muted">Pilih jaringan dan masukkan alamat Anda.</p><select class="input" id="network"><option>USDT BEP20</option><option>USDT TON</option><option>TRX</option><option>GRAM TON</option></select><input class="input" id="addr" placeholder="Alamat dompet"><button class="btn" onclick="saveAddress()">Simpan alamat</button><button class="btn2" onclick="closeModal()">Tutup</button>`);
+}
+function saveAddress(){
+let a=$('addr').value.trim(),n=$('network').value;
+if(a.length<10)return notify('Alamat tidak valid');
+if(users.some(x=>x.user!==me.user&&x.address===a))return notify('Alamat sudah digunakan akun lain');
+me.address=a;me.network=n;save('zp_users',users);closeModal();notify('Alamat tersimpan');tab('wallet');
+}
+function withdraw(){
+if(me.balance<.1)return notify('Minimal penarikan $0.1000');
+if(!me.address)return address();
+openModal(`<h3>Tarik saldo</h3><p class="muted">Alamat: ${me.address}</p><p>${me.network}</p><input class="input" id="amount" type="number" step=".0001" placeholder="Jumlah USD"><button class="btn" onclick="sendWithdraw()">Kirim permintaan</button><button class="btn2" onclick="closeModal()">Batal</button>`);
+}
+function sendWithdraw(){
+let a=Number($('amount').value);
+if(a<.1||a>me.balance)return notify('Jumlah tidak valid');
+me.balance-=a;
+withdrawals.push({id:Date.now(),user:me.user,amount:a,address:me.address,network:me.network,status:'pending'});
+save('zp_withdraw',withdrawals);save('zp_users',users);closeModal();notify('Permintaan penarikan dikirim');tab('wallet');
+}
+function profile(platform='Instagram'){
+ let platforms=['Instagram','TikTok','Telegram','YouTube','Facebook','X','LinkedIn'];
+ let opts=platforms.map(p=>`<option ${p===platform?'selected':''}>${p}</option>`).join('');
+ openModal(`<h3>Verifikasi akun sosial</h3><p class="muted">Isi username akun yang akan digunakan untuk mengerjakan tugas. Akun setiap platform hanya bisa didaftarkan satu kali.</p><select class="input" id="social">${opts}</select><input class="input" id="socialuser" placeholder="Username akun sosial"><p class="muted">Pastikan username benar sebelum disimpan. Username yang sudah tersimpan tidak dapat diubah.</p><button class="btn" onclick="saveProfile()">Simpan akun</button><button class="btn2" style="width:100%;margin-top:9px" onclick="closeModal()">Tutup</button>`);
+}
+function saveProfile(){
+ let p=$('social').value,u=$('socialuser').value.trim().replace(/^@/,'');
+ if(!u)return notify('Username akun wajib diisi');
+ me.social=me.social||{};
+ if(me.social[p])return notify('Akun '+p+' sudah terdaftar dan tidak dapat diubah');
+ me.social[p]=u;save('zp_users',users);closeModal();notify('Akun '+p+' berhasil disimpan. Silakan lanjutkan tugas.');
+}
+function openModal(s){$('modalbody').innerHTML=s;$('modal').classList.remove('hidden')}
+function closeModal(){$('modal').classList.add('hidden')}
+function logout(){me=null;$('app').classList.add('hidden');$('nav').classList.add('hidden');$('auth').classList.remove('hidden');notify('Anda telah keluar')}
+function admin(c){
+$('nav').classList.add('hidden');
+let p=withdrawals.filter(x=>x.status==='pending'),r=jobs.filter(x=>x.status==='work');
+c.innerHTML=`<h2>ADMIN PANEL</h2>
+<div class="grid"><div class="stat"><b>${users.length}</b><span class="muted">Total pengguna</span></div><div class="stat"><b>${tasks.length}</b><span class="muted">Total tugas</span></div><div class="stat"><b>${r.length}</b><span class="muted">Pemeriksaan</span></div><div class="stat"><b>${p.length}</b><span class="muted">Penarikan</span></div></div>
+<div class="card"><h3>Tambah tugas</h3><input class="input" id="ttitle" placeholder="Nama tugas"><select class="input" id="tplatform">${['Instagram','TikTok','Telegram','YouTube','Facebook','X','LinkedIn'].map(x=>`<option>${x}</option>`).join('')}</select><input class="input" id="ttarget" placeholder="Username target"><input class="input" id="turl" placeholder="Link profil langsung https://..."><div class="grid"><input class="input" id="tprice" type="number" step=".0001" placeholder="Bayaran USD"><input class="input" id="tstock" type="number" placeholder="Stok"></div><button class="btn" onclick="addTask()">Tambah tugas</button></div>
+<div class="card"><h3>Daftar tugas</h3>${tasks.map(t=>`<div class="task"><div class="taskinfo"><b>${t.title}</b><small>${t.platform} · ${t.stock} stok</small></div><button class="btn2" onclick="delTask('${t.id}')">Hapus</button></div>`).join('')||'Belum ada tugas'}</div>
+<div class="card"><h3>Pemeriksaan tugas</h3>${r.map(j=>`<div class="task"><div class="taskinfo"><b>${j.user} · ${j.title}</b><small>${money(j.price)}</small></div><button class="btn2" onclick="reviewJob(${j.id},true)">Bayar</button><button class="btn2" onclick="reviewJob(${j.id},false)">Tolak</button></div>`).join('')||'Tidak ada pemeriksaan'}</div>
+<div class="card"><h3>Permintaan penarikan</h3>${p.map(w=>`<div class="task"><div class="taskinfo"><b>${w.user}</b><small>${w.network} · ${w.address}</small></div><b>${money(w.amount)}</b><button class="btn2" onclick="reviewWithdraw(${w.id},true)">✓</button><button class="btn2" onclick="reviewWithdraw(${w.id},false)">✕</button></div>`).join('')||'Tidak ada permintaan'}</div>
+<div class="card"><h3>Pengguna</h3>${users.filter(x=>x.role==='member').map(x=>`<div class="task"><div class="taskinfo"><b>${x.name}</b><small>@${x.user}</small></div><button class="btn2" onclick="ban('${x.user}')">${x.banned?'Buka blokir':'Blokir'}</button></div>`).join('')}</div>
+<button class="btn" onclick="logout()">Keluar admin</button>`;
+}
+function addTask(){
+let title=$('ttitle').value.trim(),platform=$('tplatform').value,price=Number($('tprice').value),stock=Number($('tstock').value),url=$('turl').value.trim();
+if(!title||price<=0||stock<=0||!url.startsWith('https://'))return notify('Lengkapi tugas, harga, stok dan link HTTPS');
+tasks.push({id:String(Date.now()),title,platform,target:$('ttarget').value,url,price,stock});
+save('zp_tasks',tasks);notify('Tugas berhasil dibuat');render();
+}
+function delTask(id){tasks=tasks.filter(t=>t.id!==id);save('zp_tasks',tasks);render();notify('Tugas dihapus')}
+function reviewJob(id,ok){
+let j=jobs.find(x=>x.id===id);if(!j)return;
+j.status=ok?'paid':'rejected';
+if(ok){let u=users.find(x=>x.user===j.user);u.balance=(u.balance||0)+j.price;save('zp_users',users)}
+save('zp_jobs',jobs);notify(ok?'Tugas dibayar':'Tugas ditolak');render();
+}
+function reviewWithdraw(id,ok){
+let w=withdrawals.find(x=>x.id===id);if(!w)return;
+if(ok)w.status='paid';
+else{w.status='rejected';let u=users.find(x=>x.user===w.user);u.balance+=w.amount;save('zp_users',users)}
+save('zp_withdraw',withdrawals);render();notify('Status pencairan diperbarui');
+}
+function ban(u){
+let x=users.find(x=>x.user===u);if(!x)return;
+x.banned=!x.banned;save('zp_users',users);render();notify('Status pengguna diperbarui');
+}
+</script></body></html>
